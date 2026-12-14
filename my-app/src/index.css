@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Token warna tambahan khusus POS */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+}
+
+:root {
+  --radius: 0.85rem;
+
+  /* Latar belakang abu-abu dingin lembut (tidak bikin silau saat kasir kerja lama) */
+  --background: oklch(0.975 0.004 250);
+  --foreground: oklch(0.175 0.02 260);
+
+  /* Kartu produk & sidebar putih bersih agar produk menonjol */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.175 0.02 260);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.175 0.02 260);
+
+  /* Warna Utama: Electric Indigo-Blue (tegas & modern) */
+  --primary: oklch(0.51 0.23 264);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Warna Sekunder: Abu-abu kebiruan untuk tombol numpad & kontrol qty */
+  --secondary: oklch(0.945 0.012 255);
+  --secondary-foreground: oklch(0.24 0.025 260);
+
+  /* Teks sekunder & placeholder */
+  --muted: oklch(0.955 0.008 255);
+  --muted-foreground: oklch(0.5 0.02 260);
+
+  /* Highlight lembut saat item di-hover */
+  --accent: oklch(0.935 0.025 262);
+  --accent-foreground: oklch(0.45 0.21 264);
+
+  /* Warna Peringatan / Hapus item */
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  /* Warna Sukses / Uang Kembalian / Stok Aman */
+  --success: oklch(0.56 0.16 155);
+  --success-foreground: oklch(0.99 0 0);
+
+  /* Garis batas halus & ring fokus */
+  --border: oklch(0.9 0.012 255);
+  --input: oklch(0.88 0.015 255);
+  --ring: oklch(0.51 0.23 264);
+}
