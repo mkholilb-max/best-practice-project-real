@@ -1,7 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { PosPage } from "@/features/pos/pages/PosPage";
-import { TransactionsPage } from "@/features/transactions/pages/TransactionsPage";
 
 const router = createBrowserRouter([
   {
@@ -9,7 +8,14 @@ const router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { index: true, element: <PosPage /> },
-      { path: "transactions", element: <TransactionsPage /> },
+      {
+        path: "transactions",
+        lazy: async () => {
+          const { TransactionsPage } = await import("@/features/transactions/pages/TransactionsPage");
+          return { Component: TransactionsPage };
+        },
+        HydrateFallback: () => <p role="status" className="p-4">Memuat riwayat…</p>,
+      },
     ],
   },
 ]);

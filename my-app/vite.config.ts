@@ -3,11 +3,17 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+const proxy = {
+  "/api": `http://127.0.0.1:${process.env.KASIR_API_PORT ?? 3001}`,
+};
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: { proxy },
+  preview: { proxy },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
 });
